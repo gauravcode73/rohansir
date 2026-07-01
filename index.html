@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hashgraph Ventures | AI & Blockchain Venture Capital</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  
+  <meta name="description" content="Venture capital firm investing in AI & blockchain startups from pre-seed to Series A, supporting founders with capital, expertise, and global reach.">
+  <meta property="og:title" content="Hashgraph Ventures | AI & Blockchain Venture Capital">
+  <meta property="og:description" content="Venture capital firm investing in AI & blockchain startups from pre-seed to Series A, supporting founders with capital, expertise, and global reach.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <!-- Background WebGL Canvas for 3D Atmospheric Particles -->
+  <canvas id="ambient-canvas"></canvas>
+  
+  <!-- Subtle Glowing Grid and Orbs for Premium Aesthetics -->
+  <div class="grid-overlay"></div>
+  <div class="glowing-dots">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+  </div>
+
+  <!-- Splash Screen / Loader with "ENTER" audio trigger -->
+  <div id="splash-screen" class="splash-screen">
+    <!-- SVG Logo Mark -->
+    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 42 41" class="splash-logo" aria-hidden="true">
+      <path d="M23.898 0c1.274 0 2.45.68 3.086 1.783l3.721 6.457c.182.315.277.666.285 1.018l9.318-.001c.824 0 1.338.893.924 1.605L29.826 30.488a3.56 3.56 0 0 1-3.08 1.772h-7.463c-.374 0-.734-.098-1.048-.275l-4.604 7.978a1.07 1.07 0 0 1-1.851 0L.477 20.385a3.56 3.56 0 0 1-.009-3.546l3.71-6.501c.19-.333.461-.602.781-.788l12.472 21.64c.195.338.475.61.804.795l12.47-21.61c.199-.345.294-.732.285-1.117L6.033 9.26c-.384 0-.753.103-1.074.29L.379 1.602A1.068 1.068 0 0 1 1.303 0z"></path>
+    </svg>
+    <div class="splash-title">Hashgraph Ventures</div>
+    
+    <div id="splash-loader" class="splash-loader">
+      <div class="loader-bar">
+        <div id="loader-progress" class="loader-progress"></div>
+      </div>
+      <div class="loader-text">Loading Experience</div>
+    </div>
+    
+    <!-- Enter Button triggered after loading completes -->
+    <button id="enter-btn" class="enter-btn">
+      Enter Experience
+      <svg class="enter-btn-svg" fill="none" aria-hidden="true">
+        <rect class="enter-btn-rect" x="0.5" y="0.5" width="99%" height="98%" rx="5" ry="5" stroke="url(#btnBorderGrad)"></rect>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Header Section -->
+  <header class="header gutters">
+    <a href="#" class="header-logo" aria-label="Hyperlink to home page">
+      <!-- Logo SVG Mark -->
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 42 41" class="header-logo__mark" aria-hidden="true">
+        <path d="M23.898 0c1.274 0 2.45.68 3.086 1.783l3.721 6.457c.182.315.277.666.285 1.018l9.318-.001c.824 0 1.338.893.924 1.605L29.826 30.488a3.56 3.56 0 0 1-3.08 1.772h-7.463c-.374 0-.734-.098-1.048-.275l-4.604 7.978a1.07 1.07 0 0 1-1.851 0L.477 20.385a3.56 3.56 0 0 1-.009-3.546l3.71-6.501c.19-.333.461-.602.781-.788l12.472 21.64c.195.338.475.61.804.795l12.47-21.61c.199-.345.294-.732.285-1.117L6.033 9.26c-.384 0-.753.103-1.074.29L.379 1.602A1.068 1.068 0 0 1 1.303 0z"></path>
+      </svg>
+      <!-- Logo Type SVG -->
+      <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 29" class="header-logo__type" aria-hidden="true">
+        <!-- Character Paths -->
+        <path class="logo-type__char" d="M87.4785 8.66144c0-1.33248.4225-2.06372 1.95-2.19372v5.10238h-1.95V8.66144Zm0-5.99616V.195312h1.95V4.84274c-1.5275-.12999-1.95-.86123-1.95-2.17746Zm1.95 3.80244c.1625-.01625.3087-.01625.4875-.01625h4.7774c.1787 0 .325 0 .4875.01625 1.5275.13 1.95.86124 1.95 2.19372v2.90866h-1.95V.195312h1.95V2.66528c0 1.31623-.4225 2.04747-1.95 2.17746-.1625.01625-.3088.01625-.4875.01625H89.916c-.1788 0-.325 0-.4875-.01625v1.62498Z"></path>
+        <path class="logo-type__char" d="M77.3486 11.5701V.195312h4.9237c2.665 0 4.1274 1.202478 4.1274 3.444948s-1.4624 3.44495-4.1274 3.44495h-2.9737v4.48489h-1.95Zm1.95-6.01237h2.7787c1.5762 0 2.3725-.55249 2.3725-1.91747s-.7963-1.91747-2.3725-1.91747h-2.7787v3.83494Z"></path>
+        <path class="logo-type__char" d="M65.7568 11.5701 69.8843.195312h2.2099L76.2054 11.5701h-1.9987l-1.04-3.05491H68.763l-1.0399 3.05491h-1.9663Zm3.5262-4.58239h3.3637l-1.0237-3.0062c-.2112-.61749-.4387-1.31623-.65-2.01497l-.6662 1.99872-1.0238 3.02245Z"></path>
+        <path class="logo-type__char" d="M56.0596 11.5701V.195312h5.2161c2.3075 0 3.7862 1.137488 3.7862 2.941208 0 1.39748-.8125 2.40496-2.1449 2.81121 1.7387.32499 1.8362 1.57622 1.8849 2.51871l.0488.81249c.065.99127.2112 1.67377.5525 2.19367v.0975h-2.08c-.2437-.6174-.3412-1.1212-.4225-2.09617l-.065-.82874c-.13-1.65748-.9262-1.80373-2.0312-1.80373h-2.795v4.72864h-1.9499Zm1.9499-6.32111h2.6813c1.3974 0 2.4212-.34125 2.4212-1.77123 0-1.18623-.78-1.72247-2.21-1.72247h-2.8925v3.4937Z"></path>
+        <path class="logo-type__char" d="M48.7021 11.7648c-3.3149 0-5.4599-2.33994-5.4599-5.88239C43.2422 2.27497 45.4522 0 48.9134 0c2.7949 0 4.6474 1.57623 5.0699 4.02994h-1.9662c-.3738-1.73872-1.5925-2.50246-3.2175-2.50246-2.3562 0-3.6074 1.64122-3.6074 4.33868 0 2.81121 1.3649 4.33864 3.7212 4.33864 2.0474 0 3.2987-1.23493 3.2987-3.15241v-.08124h-3.51V5.47617h5.2974v6.09363H52.342v-1.4787c-.7637 1.0887-1.9987 1.6737-3.6399 1.6737Z"></path>
+        <path class="logo-type__char" d="M32.2256 8.66144c0-1.33248.4225-2.06372 1.95-2.19372v5.10238h-1.95V8.66144Zm0-5.99616V.195312h1.95V4.84274c-1.5275-.12999-1.95-.86123-1.95-2.17746Zm1.95 3.80244c.1625-.01625.3087-.01625.4874-.01625h4.7775c.1787 0 .325 0 .4875.01625 1.5274.13 1.9499.86124 1.9499 2.19372v2.90866H39.928V.195312h1.9499V2.66528c0 1.31623-.4225 2.04747-1.9499 2.17746-.1625.01625-.3088.01625-.4875.01625H34.663c-.1787 0-.3249 0-.4874-.01625v1.62498Z"></path>
+        <path class="logo-type__char" d="M26.3814 11.7648c-3.2662 0-4.8912-1.625-4.8912-3.98117h1.8688c.1462 1.72248 1.2512 2.50247 3.1037 2.50247 1.6574 0 2.5999-.63374 2.5999-1.80373 0-.90998-.5362-1.38123-2.0962-1.72247l-1.6412-.3575c-2.1612-.47124-3.445-1.26748-3.445-3.0712 0-1.90122 1.56-3.3312 4.3712-3.3312 2.6975 0 4.2412 1.28373 4.3387 3.70494h-1.8687c-.1138-1.57622-1.0238-2.24246-2.6-2.24246-1.4625 0-2.3562.63374-2.3562 1.62497 0 .82874.6337 1.25123 1.8362 1.52748l1.8037.40624c2.1775.4875 3.575 1.21874 3.575 3.23371 0 2.09622-1.625 3.50992-4.5987 3.50992Z"></path>
+        <path class="logo-type__char" d="M10.9482 11.5701 15.0757.195312h2.2099L21.3968 11.5701h-1.9987l-1.04-3.05491h-4.4037l-1.0399 3.05491h-1.9663Zm3.5262-4.58239h3.3637l-1.0237-3.0062c-.2112-.61749-.4387-1.31623-.65-2.01497l-.6662 1.99872-1.0238 3.02245Z"></path>
+        <path class="logo-type__char" d="M.467773 8.66144c0-1.33248.422494-2.06372 1.949967-2.19372v5.10238H.467773V8.66144Zm0-5.99616V.195312H2.41774V4.84274C.890267 4.71275.467773 3.98151.467773 2.66528ZM2.41774 6.46772c.1625-.01625.30875-.01625.4875-.01625h4.77743c.17874 0 .32499 0 .48749.01625 1.52748.13 1.94994.86124 1.94994 2.19372v2.90866H8.17016V.195312h1.94994V2.66528c0 1.31623-.42246 2.04747-1.94994 2.17746-.1625.01625-.30875.01625-.48749.01625H2.90524c-.17875 0-.325 0-.4875-.01625v1.62498Z"></path>
+        <path class="logo-type__char" d="M79.2193 28.0226c-3.2662 0-4.8912-1.6249-4.8912-3.9812h1.8687c.1463 1.7225 1.2513 2.5025 3.1037 2.5025 1.6575 0 2.6-.6337 2.6-1.8037 0-.91-.5362-1.3812-2.0962-1.7225l-1.6412-.3575c-2.1613-.4712-3.445-1.2675-3.445-3.0712 0-1.9012 1.56-3.3312 4.3712-3.3312 2.6975 0 4.2412 1.2837 4.3387 3.705h-1.8687c-.1138-1.5763-1.0238-2.2425-2.6-2.2425-1.4625 0-2.3562 1.625-2.3562 1.625 0 .8287.6337 1.2512 1.8362 1.5274l1.8037.4063c2.1775.4875 3.575 1.2187 3.575 3.2337 0 2.0962-1.625 3.5099-4.5987 3.5099Z"></path>
+        <path class="logo-type__char" d="M65.2676 24.903c0-1.3.4225-2.0312 1.95-2.1612v3.4937h6.2399v1.5925h-8.1899v-2.925Zm0-5.8987v-2.5512h8.0274v1.5763h-6.0774v3.1524c-1.5275-.13-1.95-.8612-1.95-2.1775Zm1.95 3.7375c.1624-.0163.3087-.0163.4874-.0163h5.1675v-1.5274H67.705c-.1787 0-.325 0-.4874-.0163v1.56Z"></path>
+        <path class="logo-type__char" d="M54.6777 27.828V16.4531h5.2162c2.3075 0 3.7862 1.1375 3.7862 2.9412 0 1.3975-.8125 2.405-2.145 2.8112 1.7388.325 1.8363 1.5763 1.885 2.5188l.0488.8124c.065.9913.2112 1.6738.5524 2.1938v.0975h-2.0799c-.2438-.6175-.3413-1.1213-.4225-2.0963l-.065-.8287c-.13-1.6575-.9263-1.8037-2.0312-1.8037h-2.795v4.7287h-1.95Zm1.95-6.3212h2.6812c1.3975 0 2.4212-.3412 2.4212-1.7712 0-1.1863-.78-1.7225-2.2099-1.7225h-2.8925v3.4937Z"></path>
+        <path class="logo-type__char" d="M47.6354 28.023c-3.2337 0-4.8424-1.6575-4.8424-4.745v-6.8249h1.9499v6.5649c0 2.34.9588 3.4125 2.8925 3.4125s2.8925-1.0725 2.8925-3.4125v-6.5649h1.9499v6.8249c0 3.0875-1.6087 4.745-4.8424 4.745Z"></path>
+        <path class="logo-type__char" d="M35.9904 18.6306c0-.2113-.0163-.39-.0488-.585h2.0475c-.0325.195-.0488.3737-.0488.585v9.1974h-1.9499v-9.1974Zm-3.7375-.585h3.6887c-.195-1.3487-1.1537-1.5925-2.0312-1.5925h-1.6575v1.5925Zm5.7362 0h3.6887v-1.5925h-1.6575c-.8775 0-1.8362.2438-2.0312 1.5925Z"></path>
+        <path class="logo-type__char" d="M21.1904 27.828V16.4531h-1.9499v11.3749h1.9499Zm5.7362 0V16.4531h-1.9499v11.3749h1.9499Zm5.7362 0V16.4531h-1.9499v11.3749h1.9499Z"></path>
+        <path class="logo-type__char" d="M11.3164 24.903c0-1.3.4225-2.0312 1.95-2.1612v3.4937h6.2399v1.5925h-8.1899v-2.925Zm0-5.8987v-2.5512h8.0274v1.5763h-6.0774v3.1524c-1.5275-.13-1.95-.8612-1.95-2.1775Zm1.95 3.7375c.1625-.0163.3087-.0163.4875-.0163h5.1674v-1.5274h-5.1674c-.1788 0-.325 0-.4875-.0163v1.56Z"></path>
+        <path class="logo-type__char" d="M4.15994 27.828 0 16.4531h2.01497l2.63246 7.5887c.21125.6175.43874 1.3162.64999 2.0149l.66624-1.9987 2.53496-7.6049h1.94998L6.3699 27.828H4.15994Z"></path>
+      </svg>
+    </a>
+    
+    <!-- Sound toggle with Equalizer bars -->
+    <button id="sound-toggle" class="sound-toggle" aria-label="Enable sounds">
+      <span class="sound-toggle__label-wrapper">
+        <span class="sound-toggle__label-inner">
+          <span class="sound-toggle__label-status">SOUND OFF</span>
+          <span class="sound-toggle__label-status">SOUND ON</span>
+        </span>
+      </span>
+      <div class="sound-eq">
+        <div class="sound-eq__bar"></div>
+        <div class="sound-eq__bar"></div>
+        <div class="sound-eq__bar"></div>
+        <div class="sound-eq__bar"></div>
+        <div class="sound-eq__bar"></div>
+      </div>
+    </button>
+  </header>
+
+  <!-- Left Sidebar overlay indicating current page section -->
+  <div id="section-title-overlay" class="section-title-overlay">
+    <span id="section-title-id" class="section-title__id">//00</span> 
+    <span id="section-title-text">Intro</span>
+  </div>
+
+  <!-- Right Sidebar overlay showing custom scrollbar progress -->
+  <div class="scrollbar-overlay">
+    <div id="scrollbar-progress" class="scrollbar-progress"></div>
+  </div>
+
+  <!-- Sections panels container -->
+  <div class="sections-wrapper">
+    
+    <!-- SECTION 0: HERO -->
+    <section class="fixed-section home-hero gutters active" data-section-id="00" data-section-name="Manifesto">
+      <h1 class="home-hero__title">
+        <span class="split-line"><span class="split-word split-word-delay-1">The</span> <span class="split-word split-word-delay-1">next</span> <span class="split-word split-word-delay-2">wave</span></span>
+        <span class="split-line"><span class="split-word split-word-delay-3">of</span> <span class="split-word split-word-delay-3">venture</span> <span class="split-word split-word-delay-4">capital</span></span>
+      </h1>
+      <button class="home-hero__btn btn-label" id="scroll-discover-btn">
+        <span class="home-hero__btn-label">Scroll down to discover more</span>
+        <span class="home-hero__btn-line"></span>
+      </button>
+    </section>
+
+    <!-- SECTION 1: MANIFESTO -->
+    <section class="fixed-section home-investors gutters grid" data-section-id="01" data-section-name="Manifesto">
+      <div class="home-investors__wrapper">
+        <h2 class="home-investors__title">
+          <span class="split-line"><span class="split-word split-word-delay-1">Capital</span> <span class="split-word split-word-delay-1">with</span></span>
+          <span class="split-line"><span class="split-word split-word-delay-2">conviction</span></span>
+        </h2>
+        <div class="home-investors__copy-wrapper">
+          <p class="body-copy">
+            Hashgraph Ventures is an early-stage VC fund at the intersection of blockchain infrastructure and AI — pre-seed through Series A. We believe decentralised infrastructure and AI-native applications will rewire how value, data, and trust move across the world. We don't wait for consensus. We move with speed and clarity.
+          </p>
+          <div>
+            <button class="btn hover-sound trigger-click-sound">
+              <span class="btn__label">Read Manifesto</span>
+              <span class="btn__shimmer"><span class="btn__shimmer-inner"></span></span>
+              <svg class="btn__svg" fill="none" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="99%" height="98%" rx="5" ry="5"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INVESTORS / PORTFOLIO -->
+    <section class="fixed-section home-portfolio gutters grid" data-section-id="02" data-section-name="Investors">
+      <h2 class="home-portfolio__title">
+        <span class="split-line"><span class="split-word split-word-delay-1">Early</span> <span class="split-word split-word-delay-1">access</span></span>
+        <span class="split-line"><span class="split-word split-word-delay-2">permanent</span></span>
+        <span class="split-line"><span class="split-word split-word-delay-3">advantage</span></span>
+      </h2>
+      <div class="home-portfolio__copy-wrapper">
+        <!-- Dynamic Portfolio Carousel Grid of Sanity CMS Companies -->
+        <div class="portfolio-slider">
+          <div class="portfolio-item active" data-comp="debyt">
+            <img src="https://cdn.sanity.io/files/diak0tmr/production/8f409b899eda0a6598e1f59042a10bb28ffc3a6f.svg" class="portfolio-item__logo" alt="Debyt">
+            <p class="body-copy">
+              Debyt is building stablecoin debit card infrastructure, retrofitting stablecoins directly into card processors, sponsor banks and card issuing programs.
+            </p>
+          </div>
+          <div class="portfolio-item" data-comp="rava">
+            <img src="https://cdn.sanity.io/files/diak0tmr/production/bbe762805f8a8f30923897ce054a1805b19f72ae.svg" class="portfolio-item__logo" alt="Rava">
+            <p class="body-copy">
+              Rava is the clearing house and settlement engine for tokenized assets and RWAs, solving a critical market gap of idle assets with verifiable pricing.
+            </p>
+          </div>
+          <div class="portfolio-item" data-comp="hundreds">
+            <img src="https://cdn.sanity.io/files/diak0tmr/production/4bfda0b43330ee9caf21baa5dbb67c0a2116a383.svg" class="portfolio-item__logo" alt="100s">
+            <p class="body-copy">
+              100s is a unified exchange, clearinghouse, and data standard for event risks, combining blockchain settlement with institutional derivatives tech.
+            </p>
+          </div>
+          <div class="portfolio-item" data-comp="bloxtel">
+            <img src="https://cdn.sanity.io/files/diak0tmr/production/8cabc54021e8a76831d69a208c8b50042ba3b37c.svg" class="portfolio-item__logo" alt="Bloxtel">
+            <p class="body-copy">
+              Bloxtel provides decentralized private 5G network platforms for enterprises with advanced eSIM security, partnered with top OEM network players.
+            </p>
+          </div>
+        </div>
+        
+        <div style="display:flex; column-gap: 1.5rem; margin-top:1rem;">
+          <nav class="nav-prev-next">
+            <button id="port-prev-btn" class="nav-prev-next__btn hover-sound" aria-label="Previous portfolio">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 4 12" class="nav-prev-next__btn-arrow" aria-hidden="true">
+                <path d="M0 7.978 4 12v-1.978L0 6zm0-3.956L4 0v1.978L0 6z"></path>
+              </svg>
+            </button>
+            <button id="port-next-btn" class="nav-prev-next__btn hover-sound" aria-label="Next portfolio">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 4 12" class="nav-prev-next__btn-arrow" style="transform: rotate(180deg);" aria-hidden="true">
+                <path d="M0 7.978 4 12v-1.978L0 6zm0-3.956L4 0v1.978L0 6z"></path>
+              </svg>
+            </button>
+          </nav>
+          
+          <button class="btn hover-sound trigger-click-sound" style="min-width: 14rem;">
+            <span class="btn__label">Explore portfolio</span>
+            <span class="btn__shimmer"><span class="btn__shimmer-inner"></span></span>
+            <svg class="btn__svg" fill="none" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="99%" height="98%" rx="5" ry="5"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TEAM -->
+    <section class="fixed-section home-team gutters grid" data-section-id="03" data-section-name="Team">
+      <div class="home-team__wrapper">
+        <h2 class="home-team__title">
+          <span class="split-line"><span class="split-word split-word-delay-1">Experience</span></span>
+          <span class="split-line"><span class="split-word split-word-delay-2">you</span> <span class="split-word split-word-delay-2">can</span> <span class="split-word split-word-delay-3">build</span> <span class="split-word split-word-delay-3">on</span></span>
+        </h2>
+        <div style="margin-top: 2rem;">
+          <p class="body-copy">
+            No career investors. No tourists. We've been the founder who couldn't sleep. The investor who got it wrong and came back smarter. The operator who scaled through chaos. Every person on this team carries real reps across VC, Blockchain, Web3, Investment Banking, Tech and Enterprise. 
+          </p>
+          <p class="body-copy" style="margin-top: 1rem; opacity: 0.7;">
+            50+ years of combined experience that only comes one way. The hard way. This team wasn't assembled. It was forged.
+          </p>
+        </div>
+      </div>
+      <div class="home-team__inner">
+        <!-- Interactive 3D WebGL Volumetric Displacement Portrait Frame -->
+        <div class="team-portrait-frame">
+          <div id="team-portrait-canvas-container">
+            <img id="team-portrait-fallback" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 0.4rem; transition: opacity 0.3s ease;" alt="Team portrait">
+          </div>
+        </div>
+
+        <nav class="nav-prev-next nav-prev-next--vertical">
+          <button id="team-prev-btn" class="nav-prev-next__btn hover-sound" aria-label="Show previous team member">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 4 12" class="nav-prev-next__btn-arrow" aria-hidden="true">
+              <path d="M0 7.978 4 12v-1.978L0 6zm0-3.956L4 0v1.978L0 6z"></path>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 31 33" class="nav-prev-next__svg-border" aria-hidden="true">
+              <path d="M30.5 32.5h-25a5 5 0 0 1-5-5v-22a5 5 0 0 1 5-5h25"></path>
+            </svg>
+          </button>
+          <button id="team-next-btn" class="nav-prev-next__btn hover-sound" aria-label="Show next team member">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 4 12" class="nav-prev-next__btn-arrow" style="transform: rotate(180deg);" aria-hidden="true">
+              <path d="M0 7.978 4 12v-1.978L0 6zm0-3.956L4 0v1.978L0 6z"></path>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 31 33" class="nav-prev-next__svg-border" aria-hidden="true">
+              <path d="M0 32.5h25a5 5 0 0 0 5-5v-22a5 5 0 0 0-5-5H0"></path>
+            </svg>
+          </button>
+        </nav>
+        
+        <!-- Team Members List (Rotates) -->
+        <div class="home-team__members" id="team-members-container">
+          <div class="home-team-member active" data-index="0"
+               data-portrait="https://cdn.sanity.io/images/diak0tmr/production/3e89d5b6a2861a68c8d521c7fed603edc5f95e2f-1024x1024.webp"
+               data-depth="https://cdn.sanity.io/images/diak0tmr/production/9a10c8de53e038349a3b8d27f81d580590adcf28-1024x1024.webp">
+            <div class="home-team-member__name">Dara Campbell</div>
+            <div class="home-team-member__position">Managing Partner</div>
+          </div>
+          <div class="home-team-member" data-index="1"
+               data-portrait="https://cdn.sanity.io/images/diak0tmr/production/cc371fd0af9ea5a29fb51edeffd8c5c3171c5bfe-1024x1024.webp"
+               data-depth="https://cdn.sanity.io/images/diak0tmr/production/b67ab460249ef0f17a231d4c339fb1fd08bc9922-1024x1024.webp">
+            <div class="home-team-member__name">Will Patterson</div>
+            <div class="home-team-member__position">Head of Venture</div>
+          </div>
+          <div class="home-team-member" data-index="2"
+               data-portrait="https://cdn.sanity.io/images/diak0tmr/production/0c45708c13882c70d6b538f8e48ab8d65c640df2-1024x1024.webp"
+               data-depth="https://cdn.sanity.io/images/diak0tmr/production/36db9bbcbb12f5894ca01b48f7dd99e37583d6c7-1024x1024.webp">
+            <div class="home-team-member__name">Arjun Chirumamilla</div>
+            <div class="home-team-member__position">Senior Associate</div>
+          </div>
+          <div class="home-team-member" data-index="3"
+               data-portrait="https://cdn.sanity.io/images/diak0tmr/production/6ca01f2cd5737c97c652a27466cca70942d61a20-1024x1024.webp"
+               data-depth="https://cdn.sanity.io/images/diak0tmr/production/e9e938305b3cb9af93095e7fba83422f69fcb54e-1024x1024.webp">
+            <div class="home-team-member__name">Jeff Sun</div>
+            <div class="home-team-member__position">Venture Capital Analyst</div>
+          </div>
+          <div class="home-team-member" data-index="4"
+               data-portrait="https://cdn.sanity.io/images/diak0tmr/production/09ae08ab6b56329c720727f575b0c14d8fe3082a-1024x1024.webp"
+               data-depth="https://cdn.sanity.io/images/diak0tmr/production/98ea97a34fe729fdc9e2537d0379e1ddaf4b9e34-1024x1024.webp">
+            <div class="home-team-member__name">Tracie Hutchins</div>
+            <div class="home-team-member__position">Executive Operations Manager</div>
+          </div>
+          <div class="home-team-member" data-index="5"
+               data-portrait="https://cdn.sanity.io/images/diak0tmr/production/5da2daca6c7707a4606469a3b67792976d1d6cc9-1024x1024.webp"
+               data-depth="https://cdn.sanity.io/images/diak0tmr/production/aba29d88540b0a5181a65236c8a1cfc18f9dd4bd-1024x1024.webp">
+            <div class="home-team-member__name">Stefan Deiss</div>
+            <div class="home-team-member__position">Co-Founder</div>
+          </div>
+          <div class="home-team-member" data-index="6"
+               data-portrait="https://cdn.sanity.io/images/diak0tmr/production/7a3c6d46ca4e5d9ae3f6d6ed7964ea53808559aa-1024x1024.webp"
+               data-depth="https://cdn.sanity.io/images/diak0tmr/production/e9e2edab7a4bffa7dff8df6ffecaaf4cbe9443bd-1024x1024.webp">
+            <div class="home-team-member__name">Kamal Youssefi</div>
+            <div class="home-team-member__position">Co-Founder & Executive Chairman</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FOOTER -->
+    <section class="fixed-section footer-section gutters" data-section-id="04" data-section-name="Contact">
+      <h3 class="footer__title h2">
+        <span class="split-line"><span class="split-word split-word-delay-1">We</span> <span class="split-word split-word-delay-1">prioritize</span> <span class="split-word split-word-delay-2">warm</span> <span class="split-word split-word-delay-2">introductions</span></span>
+        <span class="split-line"><span class="split-word split-word-delay-3">and</span> <span class="split-word split-word-delay-3">ecosystem</span> <span class="split-word split-word-delay-4">referrals</span></span>
+      </h3>
+      
+      <div class="footer__grid">
+        <div class="footer__copyrights">© Hashgraph Ventures 2026</div>
+        <ul class="footer__list">
+          <li><a href="mailto:info@hashgraphvc.com" class="hover-sound trigger-click-sound">Email</a></li>
+          <li><a href="https://x.com/HashgraphVC" target="_blank" class="hover-sound trigger-click-sound">X (Twitter)</a></li>
+          <li><a href="https://www.linkedin.com/company/hashgraph-ventures/" target="_blank" class="hover-sound trigger-click-sound">LinkedIn</a></li>
+        </ul>
+        <div class="footer__credits">
+          <a href="#" class="hover-sound trigger-click-sound">Privacy Policy</a>
+          <span style="color: var(--color-text-muted); margin: 0 0.5rem;">|</span>
+          <span style="color: var(--color-text-muted)">Made by </span><a href="https://rbxgc.co/" target="_blank" class="hover-sound trigger-click-sound">rbxgc</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Shared SVG Gradients Defs -->
+  <svg class="svg-sprite" fill="none" aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+    <defs>
+      <linearGradient id="btnBorderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#9BB8E1"></stop>
+        <stop offset="100%" stop-color="#2C4E73"></stop>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Load Three.js Library from CDN for Volumetric displacement and 3D particles -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
